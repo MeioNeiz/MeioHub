@@ -1,5 +1,11 @@
 # Meio Hub
 
+## 1.2.0
+
+- "More Meio addons" knows the 10 released tonight: Meio Deaths, Meio Ding, Meio
+  Dungeons, Meio Errors, Meio Escort, Meio Guild Race, Meio Notes, Meio Quests, Meio Rares
+  and Meio Rolls (35 in all)
+
 ## 1.1.3
 
 - "More Meio addons" no longer suggests Meio Tooltip Fold when you have Meio Tooltips (its
