@@ -3,7 +3,8 @@
 Got more than one Meio addon? Their commands, settings and help in one window, and the
 others you might like.
 
-For WoW Forever.
+For WoW Forever. Does one job: one window for all your Meio addons. The version and error
+notes each have their own switch.
 
 ![Before, the game's AddOns list shows four Meio addons by name only; with Meio Hub, each has
 its slash command and Settings and Help buttons, and the Meio addons not installed are listed
@@ -24,7 +25,7 @@ slash command.
 - When one of your Meio addons hits a Lua error, one chat line names it with the page to
   report it on; its row counts the errors and the hover shows the message
 
-The same list is in Esc > Options > AddOns > MeioHub.
+The same list is in Esc > Options > AddOns > MeioHub. New extras start off.
 
 - `/meiohub` (or `/mh`) opens or closes the window, also from the minimap addon menu
 - `/meiohub reset` puts the window back in the middle
