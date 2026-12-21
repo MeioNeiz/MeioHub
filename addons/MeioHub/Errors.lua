@@ -23,7 +23,7 @@ local function Ours(name)
 end
 
 local function FromPath(text)
-  for name in text:gmatch("AddOns[/\\]([%w_]+)[/\\]") do
+  for name in text:gmatch("AddOns[/\\]([^/\\\n]+)[/\\]") do
     if Ours(name) then return name end
   end
 end
@@ -31,12 +31,13 @@ end
 -- the file the error is in first, else a blocked action's addon, else the first Meio frame
 -- on the stack (our hook called the code that failed)
 local function Culprit(message, stack)
-  local blocked = message:match("AddOn '([%w_]+)'")
+  -- BugGrabber words the rest in the client's language; the quoted addon comes first
+  local blocked = message:match("^%[ADDON_ACTION_%u+%][^']*'([^']+)'")
   return FromPath(message) or (Ours(blocked) and blocked) or (stack and FromPath(stack))
 end
 
 local function Short(message)
-  local s = message:gsub("^[^\n]*AddOns[/\\][%w_]+[/\\]", ""):match("^[^\n]*")
+  local s = message:gsub("^[^\n]*AddOns[/\\][^/\\\n]+[/\\]", ""):match("^[^\n]*")
   if #s > MAX_SHOWN then s = s:sub(1, MAX_SHOWN - 3) .. "..." end
   return s
 end
@@ -94,7 +95,12 @@ local function ScanBugGrabber()
   if not (bg and bg.GetDB and bg.GetSessionId) then return end
   local session = bg:GetSessionId()
   for _, err in ipairs(bg:GetDB() or {}) do
-    if type(err) == "table" and err.session == session then ReadBug(err) end
+    if type(err) == "table" and err.session == session then
+      ReadBug(err)
+    elseif type(err) == "table" then
+      -- its counter runs on across sessions: only what comes on top is this one's
+      counted[err] = tonumber(err.counter) or 1
+    end
   end
 end
 

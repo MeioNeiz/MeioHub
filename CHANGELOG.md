@@ -1,5 +1,16 @@
 # Meio Hub
 
+## 1.3.0
+
+- New, off until you turn it on: one minimap button for all your Meio addons. Hover for what
+  each has to say (Shift: all of them), click for the list, right-click for an addon's
+  settings, drag to move. It also shows on data broker bars, and stands in for the minimap
+  buttons Meio addons make themselves. `/meiohub minimap on`, or the checkbox in Settings
+- The same summary shows when you hover Meio Hub in the game's addon menu by the minimap
+- Error notes: blocked actions are now matched to their addon on clients that aren't English,
+  errors in Meio Errors itself are named, and repeats from earlier sessions no longer count
+- "More Meio addons" no longer lists Meio Notes: it is part of Meio Rolls now
+
 ## 1.2.0
 
 - "More Meio addons" knows the 10 released tonight: Meio Deaths, Meio Ding, Meio

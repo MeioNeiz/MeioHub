@@ -1,7 +1,7 @@
 -- One list of the Meio addons installed (.toc Author MeioNeiz or Category Meio): what
 -- each does, its Settings panel, its /cmd help and slash command; then the released ones
 -- not installed. In the /meiohub window and in Esc > Options > AddOns > MeioHub. Only reads
--- other addons, never changes them.
+-- other addons (Launcher.lua may hide their LibDBIcon buttons, behind a setting).
 local ADDON, ns = ...
 
 local PREFIX = "|cffb090ffMeioHub:|r "
@@ -56,8 +56,6 @@ local RELEASED = {
     "Hover a player in Blizzard's damage meter to see their spells, no clicking" },
   { "MeioNextStop", "Meio Next Stop", "Ability_Mount_Gryphon_01",
     "Get off a flight early: a button that lands you at the next flight master" },
-  { "MeioNotes", "Meio Notes", "INV_Misc_Note_01",
-    "Remembers players who wronged you and warns when they invite you" },
   { "MeioPets", "Meio Pets", "Ability_Hunter_MendPet",
     "Warns hunters and warlocks when their pet is low, dead, or not back after a fight" },
   { "MeioPlates", "Meio Nameplates", "Ability_DualWield",
@@ -501,6 +499,9 @@ local HELP = {
   "your Meio addons in one list, with their settings, help and slash commands",
   "  |cffffd100/meiohub|r - open or close the list (also |cffffd100/mh|r)",
   "  |cffffd100/meiohub reset|r - put the window back",
+  "  |cffffd100/meiohub minimap on||off|r - one button on the minimap for every Meio addon",
+  "  |cffffd100/meiohub minimap reset|r - put the minimap button back",
+  "  |cffffd100/meiohub buttons on||off|r - also each Meio addon's own minimap button",
   "  |cffffd100/meiohub versions on||off|r - tell me when a Meio addon has a newer version",
   "  |cffffd100/meiohub errors on||off|r - say which Meio addon a Lua error came from",
   "  Settings: Esc > Options > AddOns > MeioHub (|cffffd100/meiohub settings|r)",
@@ -528,6 +529,8 @@ SlashCmdList.MEIOHUB = function(msg)
   elseif cmd == "errors on" or cmd == "errors off" then
     db.errors = cmd == "errors on"
     Print("Meio addon error notes " .. (db.errors and "on" or "off"))
+  elseif ns.Launcher and ns.Launcher.Slash(cmd) then
+    return
   elseif cmd == "help" or cmd == "?" then
     Help()
   else

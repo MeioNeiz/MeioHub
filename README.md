@@ -24,11 +24,16 @@ slash command.
   guild and group in a hidden addon message, never in chat
 - When one of your Meio addons hits a Lua error, one chat line names it with the page to
   report it on; its row counts the errors and the hover shows the message
+- One minimap button for all your Meio addons (starts off): hover for a summary, click for the
+  list, right-click for an addon's settings
 
 The same list is in Esc > Options > AddOns > MeioHub. New extras start off.
 
 - `/meiohub` (or `/mh`) opens or closes the window, also from the minimap addon menu
 - `/meiohub reset` puts the window back in the middle
+- `/meiohub minimap on|off` shows one minimap button for every Meio addon; `/meiohub minimap
+  reset` puts it back in its place
+- `/meiohub buttons on|off` also shows each Meio addon's own minimap button
 - `/meiohub versions on|off` turns the newer version notes on or off (off also stops sharing)
 - `/meiohub errors on|off` turns the error notes on or off
 - `/meiohub help` lists the commands
