@@ -16,6 +16,11 @@
       "file": "tooltip.png",
       "title": "An addon's details",
       "description": "The mouse on Meio DPS: what it does, its slash commands and where its settings are"
+    },
+    {
+      "file": "button.png",
+      "title": "One minimap button",
+      "description": "Hover it for what your Meio addons have to say: alts rested full, your last rolls, XP per hour. Off by default: turn it on with /meiohub minimap on"
     }
   ]
 }
